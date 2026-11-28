@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        labels "agent-01"
+        label "agent-01"
     }
 
     tools {
