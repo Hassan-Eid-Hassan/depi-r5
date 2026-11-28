@@ -26,7 +26,7 @@ pipeline {
         }
         stage("Build Java App Image"){
             steps{
-                sh "docker build -t hassaneid/depi-java:${GIT_COMMIT}"
+                sh "docker build -t hassaneid/depi-java:${GIT_COMMIT} ."
             }
         }
         stage("Push Java App Image"){
