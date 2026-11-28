@@ -33,7 +33,7 @@ pipeline {
             steps{
                 withCredentials([string(credentialsId: 'docker-username', variable: 'docker-username'), string(credentialsId: 'docker-password', variable: 'docker-password')]) {
                     sh '''
-                        docker login -u -p
+                        docker login -u ${docker-username} -p ${docker-password}
                         docker push hassaneid/depi-java:${GIT_COMMIT}
                     '''
                 }
