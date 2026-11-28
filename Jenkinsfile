@@ -32,10 +32,8 @@ pipeline {
         stage("Push Java App Image"){
             steps{
                 withCredentials([string(credentialsId: 'docker-username', variable: 'docker-username'), string(credentialsId: 'docker-password', variable: 'docker-password')]) {
-                    sh '''
-                        docker login -u ${docker-username} -p ${docker-password}
-                        docker push hassaneid/depi-java:${GIT_COMMIT}
-                    '''
+                    sh "docker login -u ${docker-username} -p ${docker-password}"
+                    sh "docker push hassaneid/depi-java:${GIT_COMMIT}"
                 }
             }
         }
