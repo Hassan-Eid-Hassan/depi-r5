@@ -8,8 +8,8 @@ pipeline {
         maven 'mave-3-5-4'
     }
     environment {
-        docker-username = credentials("docker-username")
-        docker-password = credentials("docker-password")
+        dockerUsername = credentials("docker-username")
+        dockerPassword = credentials("docker-password")
     }
 
     stages{
@@ -35,7 +35,7 @@ pipeline {
         }
         stage("Push Java App Image"){
             steps{
-                sh "docker login -u ${docker-username} -p ${docker-password}"
+                sh "docker login -u ${dockerUsername} -p ${dockerPassword}"
                 sh "docker push hassaneid/depi-java:${GIT_COMMIT}"
             }
         }
