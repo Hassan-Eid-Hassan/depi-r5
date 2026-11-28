@@ -24,6 +24,21 @@ pipeline {
                 archiveArtifacts artifacts: '**/*.jar'
             }
         }
+        stage("Build Java App Image"){
+            steps{
+                sh "docker build -t hassaneid/depi-java:${GIT_COMMIT}"
+            }
+        }
+        stage("Push Java App Image"){
+            steps{
+                withCredentials([string(credentialsId: 'docker-username', variable: 'docker-username'), string(credentialsId: 'docker-password', variable: 'docker-password')]) {
+                    sh '''
+                        docker login -u -p
+                        docker push hassaneid/depi-java:${GIT_COMMIT}
+                    '''
+                }
+            }
+        }
     }
 
 }
