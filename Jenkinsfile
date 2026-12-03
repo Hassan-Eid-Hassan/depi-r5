@@ -25,6 +25,9 @@ pipeline {
                     },
                     trivyScan: {
                         echo "This is trivy scan"
+                    },
+                    notExistCommand: {
+                        sh "echa 'not exist command'"
                     }
                 )
             }
