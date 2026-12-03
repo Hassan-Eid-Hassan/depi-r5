@@ -1,0 +1,26 @@
+node("agent-01"){
+
+    def maven = tool name: 'mave-3-5-4', type: 'maven' // maven = /the-tool-path
+    def jdk = tool name: 'jdk-11', type: 'jdk' // jdk = /the-tool-path
+
+    stage("Build Java App"){
+                                                         // PATH = /bin:/usr/bin
+        env.PATH = "${maven}/bin:${jdk}/bin:${env.PATH}" // PATH = /the-tool-path/bin:/bin:/usr/bin
+        sh "mvn package install -Dskip=test"
+    }
+    stage("Test Java App"){
+        sh "mvn test"
+    }
+    stage("Artifact Java App"){
+        archiveArtifacts artifacts: '**/*.jar'
+    }
+    stage("Build Java App Image"){
+        sh "docker build -t hassaneid/depi-java:${BUILD_NUMBER} ."
+    }
+    stage("Push Java App Image"){
+        withCredentials([string(credentialsId: 'docker-username', variable: 'dockerUsername'), string(credentialsId: 'docker-password', variable: 'dockerPassword')]) {
+            sh "docker login -u ${dockerUsername} -p ${dockerPassword}"
+            sh "docker push hassaneid/depi-java:${BUILD_NUMBER}"
+        }
+    }
+}
