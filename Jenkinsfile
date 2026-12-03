@@ -28,7 +28,7 @@ pipeline {
                     },
                     notExistCommand: {
                         catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                            sh "echa 'not exist command'"
+                            sh "echo 'not exist command'"
                         }
                     }
                 )
