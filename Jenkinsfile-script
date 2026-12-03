@@ -3,8 +3,11 @@ node("agent-01"){
     def maven = tool name: 'maven-3-5-4', type: 'maven' // maven = /the-tool-path
     // def jdk = tool name: 'jdk-11', type: 'jdk' // jdk = /the-tool-path
 
+    stage("Checkout SCM"){
+        git branch: 'main', url: 'https://github.com/Hassan-Eid-Hassan/depi-r5.git'
+    }
     stage("Build Java App"){
-                                                         // PATH = /bin:/usr/bin
+                                              // PATH = /bin:/usr/bin
         env.PATH = "${maven}/bin:${env.PATH}" // PATH = /the-tool-path/bin:/bin:/usr/bin
         sh "mvn package install -Dskip=test"
     }
