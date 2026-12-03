@@ -1,3 +1,11 @@
+properties([
+    buildDiscarder(logRotator(artifactDaysToKeepStr: '', artifactNumToKeepStr: '', daysToKeepStr: '5', numToKeepStr: '10')),
+    disableConcurrentBuilds(),
+    disableResume(),
+    parameters([string(defaultValue: 'false', name: 'SKIP_TEST', trim: true)]),
+    pipelineTriggers([githubPush()])
+])
+
 pipeline {
     agent {
         label "agent-01"
