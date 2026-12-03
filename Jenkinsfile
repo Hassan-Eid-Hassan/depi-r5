@@ -1,3 +1,7 @@
+libraries {
+  lib('depi@main')
+}
+
 properties([
     buildDiscarder(logRotator(artifactDaysToKeepStr: '', artifactNumToKeepStr: '', daysToKeepStr: '5', numToKeepStr: '10')),
     disableConcurrentBuilds(),
@@ -22,14 +26,20 @@ pipeline {
     stages{
         stage("Build Java App"){
             steps{
-                sh "mvn package install -Dskip=test"
+                script{
+                    def maven = new edu.depi.maven()
+                    maven.mvnCommand("package install -Dskip=test")
+                }
             }
         }
         stage("Test Java App"){
             steps{
                 parallel(
                     mavenUnitTest: {
-                        sh "mvn test"
+                        script{
+                            def maven = new edu.depi.maven()
+                            maven.mvnCommand("test")
+                        }
                     },
                     trivyScan: {
                         echo "This is trivy scan"
@@ -49,13 +59,19 @@ pipeline {
         }
         stage("Build Java App Image"){
             steps{
-                sh "docker build -t hassaneid/depi-java:${BUILD_NUMBER} ."
+                script{
+                    def docker = new edu.depi.docker()
+                    docker.dockerBuild("hassaneid/depi-java", "${BUILD_NUMBER}")
+                }
             }
         }
         stage("Push Java App Image"){
             steps{
-                sh "docker login -u ${dockerUsername} -p ${dockerPassword}"
-                sh "docker push hassaneid/depi-java:${BUILD_NUMBER}"
+                script{
+                    def docker = new edu.depi.docker()
+                    docker.dockerLogin("${dockerUsername}", "${dockerPassword}")
+                    docker.dockerPush("hassaneid/depi-java", "${BUILD_NUMBER}")
+                }
             }
         }
     }
