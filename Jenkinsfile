@@ -27,7 +27,9 @@ pipeline {
                         echo "This is trivy scan"
                     },
                     notExistCommand: {
-                        sh "echa 'not exist command'"
+                        catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                            sh "echa 'not exist command'"
+                        }
                     }
                 )
             }
