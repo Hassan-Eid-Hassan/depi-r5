@@ -1,6 +1,4 @@
-libraries {
-  lib('depi@main')
-}
+@Library('depi@main') _
 
 properties([
     buildDiscarder(logRotator(artifactDaysToKeepStr: '', artifactNumToKeepStr: '', daysToKeepStr: '5', numToKeepStr: '10')),
