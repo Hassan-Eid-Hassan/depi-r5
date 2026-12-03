@@ -4,8 +4,7 @@ pipeline {
     }
 
     tools {
-        jdk 'jdk-11'
-        maven 'mave-3-5-4'
+        maven 'maven-3-5-4'
     }
     environment {
         dockerUsername = credentials("docker-username")
@@ -20,7 +19,14 @@ pipeline {
         }
         stage("Test Java App"){
             steps{
-                sh "mvn test"
+                parallel(
+                    mavenUnitTest: {
+                        sh "mvn test"
+                    },
+                    trivyScan: {
+                        echo "This is trivy scan"
+                    }
+                )
             }
         }
         stage("Artifact Java App"){
@@ -30,13 +36,13 @@ pipeline {
         }
         stage("Build Java App Image"){
             steps{
-                sh "docker build -t hassaneid/depi-java:${GIT_COMMIT} ."
+                sh "docker build -t hassaneid/depi-java:${BUILD_NUMBER} ."
             }
         }
         stage("Push Java App Image"){
             steps{
                 sh "docker login -u ${dockerUsername} -p ${dockerPassword}"
-                sh "docker push hassaneid/depi-java:${GIT_COMMIT}"
+                sh "docker push hassaneid/depi-java:${BUILD_NUMBER}"
             }
         }
     }
